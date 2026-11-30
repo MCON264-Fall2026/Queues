@@ -19,7 +19,9 @@ IN THE DEBUGGER
        inside CircularQueue.dequeue.
     2. Press F5, pick "Python Debugger", then "Python File".
     3. In VARIABLES, open self: watch _data, _front and _size.
-    4. Press F5 again and again: _front walks forward and wraps to 0.
+    4. Press F5 again and again: _front walks 0, 1, 2, 3, 4, 5, then wraps to 0.
+    5. Then press Shift+F5 to stop. The race at the end calls dequeue
+       thousands of times, and the breakpoint would stop on every one.
 """
 
 import time
@@ -132,7 +134,8 @@ q = CircularQueue(6)
 steps = [("enqueue", "A"), ("enqueue", "B"), ("enqueue", "C"), ("enqueue", "D"),
          ("dequeue", None), ("dequeue", None),
          ("enqueue", "E"), ("enqueue", "F"), ("enqueue", "G"), ("enqueue", "H"),
-         ("enqueue", "I"), ("dequeue", None)]
+         ("enqueue", "I"), ("dequeue", None),
+         ("dequeue", None), ("dequeue", None), ("dequeue", None), ("dequeue", None)]
 for op, item in steps:
     if op == "enqueue":
         back = (q._front + q._size) % len(q._data)

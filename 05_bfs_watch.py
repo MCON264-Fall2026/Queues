@@ -1,5 +1,5 @@
 """
-Module 9 · Demo 5 · Breadth-first search: explore in waves
+Module 9 · Demo 5 · Breadth first search: explore in waves
 Goes with Idea 5: BFS
 
 RUN IT
@@ -23,7 +23,7 @@ IN THE DEBUGGER
 
 from collections import deque
 
-STEP = True
+STEP = False
 
 GRID = [
     "S.....",

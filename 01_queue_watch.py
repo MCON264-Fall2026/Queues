@@ -14,7 +14,7 @@ ONE STEP AT A TIME
     Set STEP = True below and run again. Press Enter for the next step.
 """
 
-STEP = True          # True: wait for Enter after every step
+STEP = False          # True: wait for Enter after every step
 
 
 def show(line):
